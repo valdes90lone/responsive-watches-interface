@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "Chakra Petch";
-  src: url("src/assets/fonts/ChakraPetch-Regular.ttf");
+  src: url("/src/assets/font/ChakraPetch-Regular.ttf");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -160,14 +160,14 @@
     width 0.3s;
 }
 
-.swiper-pagination-bullet-active{
+.swiper-pagination-bullet-active {
   width: 1.5rem;
   background-color: var(--title-color);
 }
 
 .swiper-pagination-bullets.swiper-pagination-horizontal {
   bottom: -1.5rem;
-} 
+}
 /*=============== SCROLL BAR ===============*/
 ::-webkit-scrollbar {
   width: 0.6rem;
