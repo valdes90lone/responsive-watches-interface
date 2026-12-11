@@ -4,12 +4,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCreative, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css/effect-creative";
-
+import watch1 from "../assets/images/watches-1.png";
+import watch2 from "../assets/images/watches-2.png";
+import watch3 from "../assets/images/watches-3.png";
 
 const WATCHESIMAGES = [
-  { imgPath: "/src/assets/images/watches-1.png" },
-  { imgPath: "/src/assets/images/watches-2.png" },
-  { imgPath: "/src/assets/images/watches-3.png" },
+  { imgPath: watch1 },
+  { imgPath: watch2 },
+  { imgPath: watch3 },
 ];
 
 function Carrousel() {
