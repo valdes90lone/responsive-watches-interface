@@ -1,8 +1,10 @@
 import "swiper/css";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCreative, Pagination } from "swiper/modules";
+import { EffectCreative, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css/pagination";
 import "swiper/css/effect-creative";
+
 
 const WATCHESIMAGES = [
   { imgPath: "/src/assets/images/watches-1.png" },
@@ -10,12 +12,13 @@ const WATCHESIMAGES = [
   { imgPath: "/src/assets/images/watches-3.png" },
 ];
 
-function Carroussel() {
+function Carrousel() {
+  
   return (
     <>
-      <div className="flex flex-col relative">
+      <div className="flex flex-col relative home__images">
         <Swiper
-          modules={[EffectCreative, Pagination]}
+          modules={[EffectCreative, Pagination, Autoplay]}
           effect="creative"
           spaceBetween={32}
           slidesPerView="auto"
@@ -37,8 +40,8 @@ function Carroussel() {
             },
           }}
           autoplay={{
-            delay: 1000,
-            disableOnIteraction: false,
+            delay: 3000,
+            disableOnInteraction: false,
           }}
           pagination={{
             el: ".swiper-pagination",
@@ -62,4 +65,4 @@ function Carroussel() {
     </>
   );
 }
-export default Carroussel;
+export default Carrousel;

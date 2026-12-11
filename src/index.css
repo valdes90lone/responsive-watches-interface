@@ -169,7 +169,18 @@
   bottom: -1.5rem;
 } 
 /*=============== SCROLL BAR ===============*/
+::-webkit-scrollbar {
+  width: 0.6rem;
+  background-color: green;
+}
 
+::-webkit-scrollbar-thumb {
+  background-color: hsl(350, 40%, 75%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(350, 40%, 55%);
+}
 /*=============== BREAKPOINTS ===============*/
 /* For small devices */
 

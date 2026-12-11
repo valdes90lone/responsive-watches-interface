@@ -1,85 +1,37 @@
-
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function Header() {
-  const openRef = useRef(null);
-  const closeRef = useRef(null);
-  const nav = useRef(null);
-  const navList = useRef(null);
-  const navSocial = useRef(null);
-
-  useEffect(() => {
-    const openBtn = openRef.current;
-    const closeBtn = closeRef.current;
-    const navElement = nav.current;
-    const linkContainer = navList.current;
-    const socialContainer = navSocial.current;
-
-    if (
-      !openBtn ||
-      !closeBtn ||
-      !navElement ||
-      !linkContainer ||
-      !socialContainer
-    ) {
-      return;
+  const [open, setIsOpen] = useState(false);
+  const navLinks = useRef(null);
+  const socialLinks = useRef(null);
+  const handleEscape = (e) => {
+    if (e.key === "Escape") {
+      setIsOpen(false);
     }
-
-    const links = linkContainer.querySelectorAll("li > a");
-    const socialLinks = socialContainer.querySelectorAll("li > a");
-
-    const openMenu = () => {
-      navElement.classList.remove("translate-x-full");
-      document.body.style.overflow = "hidden";
-      openBtn.setAttribute("aria-expanded", "true");
-    };
-
-    const closeMenu = () => {
-      navElement.classList.add("translate-x-full");
-      document.body.style.overflow = "";
-      openBtn.setAttribute("aria-expanded", "false");
-    };
-
-    const handleEscape = (e) => {
-      if (e.key === "Escape") {
-        closeMenu();
-      }
-    };
-
-    openBtn.addEventListener("click", openMenu);
-    closeBtn.addEventListener("click", closeMenu);
-
-    links.forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    socialLinks.forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
+  };
+  useEffect(() => {
     document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      openBtn.removeEventListener("click", openMenu);
-      closeBtn.removeEventListener("click", closeMenu);
-
-      links.forEach((link) => {
-        link.removeEventListener("click", closeMenu);
-      });
-
-      socialLinks.forEach((link) => {
-        link.removeEventListener("click", closeMenu);
-      });
-
-      document.removeEventListener("keydown", handleEscape);
-
-      document.body.style.overflow = "";
-    };
+    const nav = navLinks.current;
+    const social = socialLinks.current;
+    const linksGroup = nav.querySelectorAll("li>a");
+    const linksSocial = social.querySelectorAll("li>a");
+    linksGroup.forEach(
+      (link) => {
+        link.addEventListener("click", () => {
+          setIsOpen(false);
+        });
+      },
+      linksSocial.forEach((link) => {
+        link.addEventListener("click", () => {
+          setIsOpen(false);
+        });
+      }),
+    );
+    return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 flex overflow-x-clip items-center justify-between border border-x-0 border-t-0 px-[8%] py-5 backdrop-blur-xl">
-
       {/* Logo */}
       <div>
         <a href="#" className="font-semibold">
@@ -89,11 +41,11 @@ function Header() {
 
       {/* Open button */}
       <button
-        className="cursor-pointer md:hidden"
-        ref={openRef}
+        className={`${open ? "hidden" : "cursor-pointer md:hidden"}`}
         aria-label="Ouvrir le menu"
         aria-expanded="false"
         aria-controls="main-navigation"
+        onClick={() => setIsOpen(true)}
       >
         <i className="fa-solid fa-bars"></i>
       </button>
@@ -101,26 +53,29 @@ function Header() {
       {/* Navigation */}
       <nav
         id="main-navigation"
-        ref={nav}
-        className="fixed inset-y-0 right-0 z-50 flex h-screen w-[80%] max-w-sm translate-x-full flex-col items-center gap-10 bg-black py-8 text-white transition-transform duration-300 ease-in-out md:static md:h-auto md:w-auto md:max-w-none md:translate-x-0 md:flex-row md:bg-transparent md:p-0 md:text-inherit"
+        className={`md:static md:h-auto md:w-auto md:max-w-none md:translate-x-0 md:flex-row md:bg-transparent md:p-0 md:text-inherit fixed  inset-x-0  h-80  w-full z-50 flex  flex-col items-center gap-10 bg-black py-8 text-white transition-all  duration-1000 ease-in-out ${!open ? "top-[-500%]" : "top-0"}`}
       >
-
         {/* Main links */}
         <ul
           className="flex flex-col gap-8 md:flex-row md:gap-10"
-          ref={navList}
+          ref={navLinks}
         >
-          <li><a href="#">HOME</a></li>
-          <li><a href="#">ABOUT</a></li>
-          <li><a href="#">FEATURED</a></li>
-          <li><a href="#">NEW</a></li>
+          <li>
+            <a href="#">HOME</a>
+          </li>
+          <li>
+            <a href="#">ABOUT</a>
+          </li>
+          <li>
+            <a href="#">FEATURED</a>
+          </li>
+          <li>
+            <a href="#">NEW</a>
+          </li>
         </ul>
 
         {/* Social links */}
-        <ul
-          className="flex gap-6"
-          ref={navSocial}
-        >
+        <ul className="flex gap-6" ref={socialLinks}>
           <li>
             <a href="#" aria-label="Facebook">
               <i className="fa-brands fa-facebook"></i>
@@ -143,12 +98,11 @@ function Header() {
         {/* Close button */}
         <button
           className="absolute right-5 top-7 cursor-pointer md:hidden"
-          ref={closeRef}
           aria-label="Fermer le menu"
+          onClick={() => setIsOpen(false)}
         >
           <i className="fa-solid fa-xmark"></i>
         </button>
-
       </nav>
     </header>
   );
