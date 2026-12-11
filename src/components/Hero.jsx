@@ -1,6 +1,7 @@
 import Carroussel from "./Carroussel";
 import gsap from "gsap";
 import { useEffect } from "react";
+import border from "../assets/images/watches-border.png";
 function Hero() {
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -65,11 +66,7 @@ function Hero() {
       <Carroussel />
       <div className="flex flex-row lg:flex-col gap-3 justify-center w-95 lg:w-auto items-center mt-10 home__info">
         <div>
-          <img
-            src="/src/assets/images/watches-border.png"
-            alt=""
-            className=" lg:w-[45%]"
-          />
+          <img src={border} alt="" className=" lg:w-[45%]" />
         </div>
         <div>
           <p className="text-sm">
